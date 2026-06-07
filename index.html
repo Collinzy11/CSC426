@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COLLINZY — Sign In</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ── Background slideshow (untouched) ── */
+    .background {
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      transition: background-image 1s ease-in-out;
+      padding: 20px;
+    }
+
+    .marquee {
+      color: red;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    /* ── Login card ── */
+    .form-container {
+      background-color: rgba(0, 0, 0, 0.65);
+      padding: 28px 24px;
+      border-radius: 16px;
+      color: #fff;
+      width: 100%;
+      max-width: 420px;
+      backdrop-filter: blur(4px);
+    }
+
+    .form-container h1 {
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+    }
+
+    /* ── Field groups ── */
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 10px 40px 10px 12px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+      transition: border-color 0.2s;
+    }
+
+    .input-wrap input:focus {
+      border-color: #4ea8ff;
+    }
+
+    .input-wrap input.input-error {
+      border-color: #ff4d4d;
+    }
+
+    .input-wrap input.input-ok {
+      border-color: #4caf50;
+    }
+
+    /* show/hide password toggle */
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: #555;
+      font-size: 1rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ── Inline field error ── */
+    .field-error {
+      font-size: 0.78rem;
+      color: #ff8080;
+      margin-top: 4px;
+      min-height: 16px;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    /* ── Form-level message banner ── */
+    .msg-banner {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .msg-banner.show { display: flex; }
+
+    .msg-banner.error {
+      background: rgba(255, 77, 77, 0.25);
+      border: 1px solid #ff4d4d;
+      color: #ffb3b3;
+    }
+
+    .msg-banner.success {
+      background: rgba(76, 175, 80, 0.25);
+      border: 1px solid #4caf50;
+      color: #a5d6a7;
+    }
+
+    /* ── Buttons row ── */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.25s, color 0.25s, transform 0.1s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-login {
+      background-color: #fff;
+      color: #111;
+    }
+
+    .btn-login:hover:not(:disabled) {
+      background-color: #111;
+      color: #fff;
+    }
+
+    .btn-login:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-reset {
+      background-color: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-reset:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* spinner inside login button */
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(0,0,0,0.25);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Sign-up link ── */
+    .signup-link {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .signup-link a {
+      color: #7ec8ff;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font: inherit;
+      padding: 0;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 20px 16px;
+      }
+
+      .marquee {
+        font-size: 1.2rem;
+      }
+
+      .form-container h1 {
+        font-size: 1.3rem;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background" id="background">
+    <marquee class="marquee">INPUT YOUR DETAILS BELOW</marquee>
+
+    <div class="form-container" role="main" aria-label="Sign in form">
+      <h1>SIGN IN</h1>
+
+      <!-- Form-level message banner -->
+      <div class="msg-banner error" id="msgError" role="alert" aria-live="assertive">
+        <span id="msgErrorText"></span>
+      </div>
+      <div class="msg-banner success" id="msgSuccess" role="status" aria-live="polite">
+        <span id="msgSuccessText"></span>
+      </div>
+
+      <!-- Username -->
+      <div class="field-group">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            maxlength="40"
+            aria-describedby="usernameError"
+          />
+        </div>
+        <div class="field-error" id="usernameError" role="alert"></div>
+      </div>
+
+      <!-- Password -->
+      <div class="field-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            maxlength="64"
+            aria-describedby="passwordError"
+          />
+          <button
+            type="button"
+            class="toggle-pw"
+            id="togglePw"
+            aria-label="Show password"
+            title="Show / hide password"
+          >👁</button>
+        </div>
+        <div class="field-error" id="passwordError" role="alert"></div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-row">
+        <button class="btn btn-login" id="loginBtn" type="button" onclick="handleLogin()">
+          Login
+        </button>
+        <button class="btn btn-reset" type="button" onclick="resetForm()">
+          Reset
+        </button>
+      </div>
+
+      <!-- Sign-up link -->
+      <div class="signup-link">
+        Don't have an account?
+        <a href="sign up.html">Sign up</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ───────────────────────────────────────────
+       Background slideshow (untouched)
+    ─────────────────────────────────────────── */
+    const images = [
+      'images/a.jpg',
+      'images/b.avif',
+      'images/c.avif',
+      'images/d.avif',
+    ];
+
+    let bgIndex = 0;
+    const background = document.getElementById('background');
+
+    function changeBackground() {
+      background.style.backgroundImage = `url('${images[bgIndex]}')`;
+      bgIndex = (bgIndex + 1) % images.length;
+    }
+
+    changeBackground();
+    setInterval(changeBackground, 7000);
+
+    /* ───────────────────────────────────────────
+       Show / hide password toggle
+    ─────────────────────────────────────────── */
+    const pwInput   = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePw');
+
+    toggleBtn.addEventListener('click', function () {
+      const isHidden = pwInput.type === 'password';
+      pwInput.type = isHidden ? 'text' : 'password';
+      toggleBtn.textContent = '👁';
+      toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+
+    /* ───────────────────────────────────────────
+       Clear inline error on input
+    ─────────────────────────────────────────── */
+    document.getElementById('username').addEventListener('input', function () {
+      clearFieldError('username');
+      clearBanner();
+    });
+
+    document.getElementById('password').addEventListener('input', function () {
+      clearFieldError('password');
+      clearBanner();
+    });
+
+    /* ───────────────────────────────────────────
+       Validation helpers
+    ─────────────────────────────────────────── */
+    function setFieldError(fieldId, message) {
+      const input = document.getElementById(fieldId);
+      const errorEl = document.getElementById(fieldId + 'Error');
+      input.classList.add('input-error');
+      input.classList.remove('input-ok');
+      errorEl.textContent = message;
+      errorEl.classList.add('visible');
+    }
+
+    function clearFieldError(fieldId) {
+      const input = document.getElementById(fieldId);
+      const errorEl = document.getElementById(fieldId + 'Error');
+      input.classList.remove('input-error');
+      errorEl.textContent = '';
+      errorEl.classList.remove('visible');
+    }
+
+    function markFieldOk(fieldId) {
+      const input = document.getElementById(fieldId);
+      input.classList.remove('input-error');
+      input.classList.add('input-ok');
+    }
+
+    function showBanner(type, message) {
+      hideBanner('error');
+      hideBanner('success');
+      const el   = document.getElementById(type === 'error' ? 'msgError' : 'msgSuccess');
+      const text = document.getElementById(type === 'error' ? 'msgErrorText' : 'msgSuccessText');
+      text.textContent = message;
+      el.classList.add('show');
+    }
+
+    function hideBanner(type) {
+      const el = document.getElementById(type === 'error' ? 'msgError' : 'msgSuccess');
+      el.classList.remove('show');
+    }
+
+    function clearBanner() {
+      hideBanner('error');
+      hideBanner('success');
+    }
+
+    /* ───────────────────────────────────────────
+       Validate fields — returns true if all ok
+    ─────────────────────────────────────────── */
+    function validate() {
+      let valid = true;
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Username checks
+      if (username === '') {
+        setFieldError('username', 'Username is required.');
+        valid = false;
+      } else if (username.length < 3) {
+        setFieldError('username', 'Username must be at least 3 characters.');
+        valid = false;
+      } else if (!/^[a-zA-Z0-9._@-]+$/.test(username)) {
+        setFieldError('username', 'Only letters, numbers, and . _ @ - are allowed.');
+        valid = false;
+      } else {
+        clearFieldError('username');
+        markFieldOk('username');
+      }
+
+      // Password checks
+      if (password === '') {
+        setFieldError('password', 'Password is required.');
+        valid = false;
+      } else if (password.length < 6) {
+        setFieldError('password', 'Password must be at least 6 characters.');
+        valid = false;
+      } else {
+        clearFieldError('password');
+        markFieldOk('password');
+      }
+
+      return valid;
+    }
+
+    /* ───────────────────────────────────────────
+       Login handler
+    ─────────────────────────────────────────── */
+    async function handleLogin() {
+      clearBanner();
+
+      if (!validate()) {
+        showBanner('error', 'Please fix the errors below before continuing.');
+        return;
+      }
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Show loading state
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Signing in…';
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          showBanner('error', data.error || 'Login failed. Please try again.');
+          btn.disabled = false;
+          btn.textContent = 'Login';
+          return;
+        }
+
+        showBanner('success', 'Login successful! Redirecting…');
+        setTimeout(function () {
+          window.location.href = 'login_page.html';
+        }, 1000);
+      } catch (err) {
+        showBanner('error', 'Network error. Please check your connection and try again.');
+        btn.disabled = false;
+        btn.textContent = 'Login';
+      }
+    }
+
+    /* ───────────────────────────────────────────
+       Reset / Cancel handler
+    ─────────────────────────────────────────── */
+    function resetForm() {
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+
+      usernameInput.value = '';
+      passwordInput.value = '';
+
+      // Reset password visibility
+      passwordInput.type = 'password';
+      toggleBtn.textContent = '👁';
+      toggleBtn.setAttribute('aria-label', 'Show password');
+
+      // Clear all state
+      ['username', 'password'].forEach(function (id) {
+        clearFieldError(id);
+        const el = document.getElementById(id);
+        el.classList.remove('input-ok', 'input-error');
+      });
+
+      clearBanner();
+
+      // Re-enable login button in case it was disabled
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = false;
+      btn.textContent = 'Login';
+
+      // Focus back to username
+      usernameInput.focus();
+    }
+
+    /* ───────────────────────────────────────────
+       Allow Enter key to submit the form
+    ─────────────────────────────────────────── */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        handleLogin();
+      }
+    });
+  </script>
+
+</body>
+</html>

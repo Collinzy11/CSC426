@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COLLINZY — Sign Up</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    .background {
+      min-height: 100vh;
+      background-image: url('images/e.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .marquee {
+      color: red;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .form-container {
+      background-color: rgba(0, 0, 0, 0.65);
+      padding: 28px 24px;
+      border-radius: 16px;
+      color: #fff;
+      width: 100%;
+      max-width: 440px;
+      backdrop-filter: blur(4px);
+    }
+
+    .form-container h1 {
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 10px 40px 10px 12px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+      transition: border-color 0.2s;
+    }
+
+    .input-wrap input.no-icon {
+      padding-right: 12px;
+    }
+
+    .input-wrap input:focus {
+      border-color: #4ea8ff;
+    }
+
+    .input-wrap input.input-error {
+      border-color: #ff4d4d;
+    }
+
+    .input-wrap input.input-ok {
+      border-color: #4caf50;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: #555;
+      font-size: 1rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #ff8080;
+      margin-top: 4px;
+      min-height: 16px;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .msg-banner {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .msg-banner.show { display: flex; }
+
+    .msg-banner.error {
+      background: rgba(255, 77, 77, 0.25);
+      border: 1px solid #ff4d4d;
+      color: #ffb3b3;
+    }
+
+    .msg-banner.success {
+      background: rgba(76, 175, 80, 0.25);
+      border: 1px solid #4caf50;
+      color: #a5d6a7;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.25s, color 0.25s, transform 0.1s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-signup {
+      background-color: #fff;
+      color: #111;
+    }
+
+    .btn-signup:hover:not(:disabled) {
+      background-color: #111;
+      color: #fff;
+    }
+
+    .btn-signup:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-reset {
+      background-color: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-reset:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(0,0,0,0.25);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .login-link {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .login-link a {
+      color: #7ec8ff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 20px 16px;
+      }
+
+      .marquee {
+        font-size: 1.2rem;
+      }
+
+      .form-container h1 {
+        font-size: 1.3rem;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background">
+    <marquee class="marquee">CREATE YOUR COLLINZY ACCOUNT</marquee>
+
+    <div class="form-container" role="main" aria-label="Sign up form">
+      <h1>SIGN UP</h1>
+
+      <div class="msg-banner error" id="msgError" role="alert" aria-live="assertive">
+        <span id="msgErrorText"></span>
+      </div>
+      <div class="msg-banner success" id="msgSuccess" role="status" aria-live="polite">
+        <span id="msgSuccessText"></span>
+      </div>
+
+      <!-- Full Name -->
+      <div class="field-group">
+        <label for="fullname">Full Name</label>
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="fullname"
+            name="fullname"
+            class="no-icon"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            maxlength="60"
+            aria-describedby="fullnameError"
+          />
+        </div>
+        <div class="field-error" id="fullnameError" role="alert"></div>
+      </div>
+
+      <!-- Username -->
+      <div class="field-group">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="no-icon"
+            placeholder="Choose a username"
+            autocomplete="username"
+            maxlength="40"
+            aria-describedby="usernameError"
+          />
+        </div>
+        <div class="field-error" id="usernameError" role="alert"></div>
+      </div>
+
+      <!-- Email -->
+      <div class="field-group">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="no-icon"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            maxlength="80"
+            aria-describedby="emailError"
+          />
+        </div>
+        <div class="field-error" id="emailError" role="alert"></div>
+      </div>
+
+      <!-- Password -->
+      <div class="field-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password (min. 6 chars)"
+            autocomplete="new-password"
+            maxlength="64"
+            aria-describedby="passwordError"
+          />
+          <button
+            type="button"
+            class="toggle-pw"
+            id="togglePw"
+            aria-label="Show password"
+            title="Show / hide password"
+          >👁</button>
+        </div>
+        <div class="field-error" id="passwordError" role="alert"></div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="field-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            maxlength="64"
+            aria-describedby="confirmPasswordError"
+          />
+          <button
+            type="button"
+            class="toggle-pw"
+            id="toggleConfirmPw"
+            aria-label="Show confirm password"
+            title="Show / hide password"
+          >👁</button>
+        </div>
+        <div class="field-error" id="confirmPasswordError" role="alert"></div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-row">
+        <button class="btn btn-signup" id="signupBtn" type="button" onclick="handleSignup()">
+          Register
+        </button>
+        <button class="btn btn-reset" type="button" onclick="resetForm()">
+          Reset
+        </button>
+      </div>
+
+      <div class="login-link">
+        Already have an account? <a href="index.html">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ── Password toggle — always show 👁 ── */
+    function bindToggle(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn   = document.getElementById(btnId);
+      btn.addEventListener('click', function () {
+        const hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+        btn.textContent = '👁';
+        btn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+      });
+    }
+
+    bindToggle('password', 'togglePw');
+    bindToggle('confirmPassword', 'toggleConfirmPw');
+
+    /* ── Clear errors on input ── */
+    ['fullname', 'username', 'email', 'password', 'confirmPassword'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', function () {
+        clearFieldError(id);
+        clearBanner();
+      });
+    });
+
+    /* ── Validation helpers ── */
+    function setFieldError(fieldId, message) {
+      const input   = document.getElementById(fieldId);
+      const errorEl = document.getElementById(fieldId + 'Error');
+      input.classList.add('input-error');
+      input.classList.remove('input-ok');
+      errorEl.textContent = message;
+      errorEl.classList.add('visible');
+    }
+
+    function clearFieldError(fieldId) {
+      const input   = document.getElementById(fieldId);
+      const errorEl = document.getElementById(fieldId + 'Error');
+      input.classList.remove('input-error');
+      errorEl.textContent = '';
+      errorEl.classList.remove('visible');
+    }
+
+    function markFieldOk(fieldId) {
+      const input = document.getElementById(fieldId);
+      input.classList.remove('input-error');
+      input.classList.add('input-ok');
+    }
+
+    function showBanner(type, message) {
+      clearBanner();
+      const el   = document.getElementById(type === 'error' ? 'msgError' : 'msgSuccess');
+      const text = document.getElementById(type === 'error' ? 'msgErrorText' : 'msgSuccessText');
+      text.textContent = message;
+      el.classList.add('show');
+    }
+
+    function clearBanner() {
+      document.getElementById('msgError').classList.remove('show');
+      document.getElementById('msgSuccess').classList.remove('show');
+    }
+
+    /* ── Validate all fields ── */
+    function validate() {
+      let valid = true;
+
+      const fullname        = document.getElementById('fullname').value.trim();
+      const username        = document.getElementById('username').value.trim();
+      const email           = document.getElementById('email').value.trim();
+      const password        = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (fullname === '') {
+        setFieldError('fullname', 'Full name is required.');
+        valid = false;
+      } else if (fullname.length < 2) {
+        setFieldError('fullname', 'Full name must be at least 2 characters.');
+        valid = false;
+      } else {
+        clearFieldError('fullname');
+        markFieldOk('fullname');
+      }
+
+      if (username === '') {
+        setFieldError('username', 'Username is required.');
+        valid = false;
+      } else if (username.length < 3) {
+        setFieldError('username', 'Username must be at least 3 characters.');
+        valid = false;
+      } else if (!/^[a-zA-Z0-9._@-]+$/.test(username)) {
+        setFieldError('username', 'Only letters, numbers, and . _ @ - are allowed.');
+        valid = false;
+      } else {
+        clearFieldError('username');
+        markFieldOk('username');
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email === '') {
+        setFieldError('email', 'Email is required.');
+        valid = false;
+      } else if (!emailRegex.test(email)) {
+        setFieldError('email', 'Please enter a valid email address.');
+        valid = false;
+      } else {
+        clearFieldError('email');
+        markFieldOk('email');
+      }
+
+      if (password === '') {
+        setFieldError('password', 'Password is required.');
+        valid = false;
+      } else if (password.length < 6) {
+        setFieldError('password', 'Password must be at least 6 characters.');
+        valid = false;
+      } else {
+        clearFieldError('password');
+        markFieldOk('password');
+      }
+
+      if (confirmPassword === '') {
+        setFieldError('confirmPassword', 'Please confirm your password.');
+        valid = false;
+      } else if (confirmPassword !== password) {
+        setFieldError('confirmPassword', 'Passwords do not match.');
+        valid = false;
+      } else {
+        clearFieldError('confirmPassword');
+        markFieldOk('confirmPassword');
+      }
+
+      return valid;
+    }
+
+    /* ── Sign-up handler ── */
+    async function handleSignup() {
+      clearBanner();
+
+      if (!validate()) {
+        showBanner('error', 'Please fix the errors below before continuing.');
+        return;
+      }
+
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Registering…';
+
+      const fullname        = document.getElementById('fullname').value.trim();
+      const username        = document.getElementById('username').value.trim();
+      const email           = document.getElementById('email').value.trim();
+      const password        = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fullname, username, email, password }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          showBanner('error', data.error || 'Registration failed. Please try again.');
+          btn.disabled = false;
+          btn.textContent = 'Register';
+          return;
+        }
+
+        showBanner('success', 'Registration successful!');
+        setTimeout(function () {
+          alert('Registration successful! Please wait, redirecting to the login page…');
+          window.location.href = 'index.html';
+        }, 600);
+      } catch (err) {
+        showBanner('error', 'Network error. Please check your connection and try again.');
+        btn.disabled = false;
+        btn.textContent = 'Register';
+      }
+    }
+
+    /* ── Reset handler ── */
+    function resetForm() {
+      ['fullname', 'username', 'email', 'password', 'confirmPassword'].forEach(function (id) {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.type  = (id === 'password' || id === 'confirmPassword') ? 'password' : el.type;
+        el.classList.remove('input-ok', 'input-error');
+        clearFieldError(id);
+      });
+
+      ['togglePw', 'toggleConfirmPw'].forEach(function (id) {
+        const btn = document.getElementById(id);
+        btn.textContent = '👁';
+        btn.setAttribute('aria-label', 'Show password');
+      });
+
+      clearBanner();
+
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = false;
+      btn.textContent = 'Register';
+
+      document.getElementById('fullname').focus();
+    }
+
+    /* ── Enter key submits ── */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') handleSignup();
+    });
+  </script>
+
+</body>
+</html>

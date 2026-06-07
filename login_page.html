@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LOGIN_PAGE</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url('images/f.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      font-family: Arial, sans-serif;
+      color: black;
+    }
+
+    /* ── Top bar with logout ── */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      padding: 14px 20px;
+    }
+
+    .btn-logout {
+      background-color: #cc0000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-logout:hover {
+      background-color: #990000;
+    }
+
+    .btn-logout:active {
+      transform: scale(0.97);
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.75);
+      margin: 0 auto 50px;
+      max-width: 600px;
+      padding: 30px 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .text {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    ol {
+      padding-left: 20px;
+      font-size: 1rem;
+    }
+
+    .contact {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #000;
+    }
+
+    .marquee {
+      margin-top: 30px;
+      color: red;
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .title {
+        font-size: 1.8rem;
+      }
+
+      .text, ol {
+        font-size: 0.9rem;
+      }
+
+      .contact {
+        font-size: 0.8rem;
+      }
+
+      .marquee {
+        font-size: 1.2rem;
+      }
+
+      .topbar {
+        padding: 10px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logout button -->
+  <div class="topbar">
+    <button class="btn-logout" onclick="handleLogout()">Logout</button>
+  </div>
+
+  <div class="container">
+    <div class="title">THANKS FOR VISITING COLLINZY OFFICIALS!!!</div>
+
+    <div class="text">
+      <p>We offer things like:</p>
+      <ol>
+        <li>School fees payment</li>
+        <li>Biodata registration</li>
+        <li>Online registration</li>
+        <li>Course registration</li>
+        <li>Printing of Jamb related documents</li>
+        <li>Avers &amp; Eportal password reset</li>
+        <li>Avers creation and synchronization</li>
+        <li>Add and delete</li>
+        <li>E.T.C</li>
+      </ol>
+
+      <p class="contact">
+        Contact us with: 07025293654<br/>
+        <strong>FAST AND RELIABLE..</strong>
+      </p>
+    </div>
+
+    <marquee class="marquee" behavior="scroll" direction="left">TRY US OUT NOW!!!</marquee>
+  </div>
+
+  <script>
+    function handleLogout() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+
+</body>
+</html>
